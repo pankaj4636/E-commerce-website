@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #f8f3ec;
+  --color-sand: #efe5d8;
+  --color-linen: #e6d8c6;
+  --color-plum: #2e1a24;
+  --color-plum-soft: #4a2e3b;
+  --color-ink: #2b2026;
+  --color-muted: #6e5d63;
+  --color-rose: #9c5246;
+  --color-rose-light: #d9a497;
+  --color-blush: #f1dcd3;
+  --color-gold: #a8844f;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-arch: 999px 999px 0 0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-plum);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@utility arch {
+  border-radius: 999px 999px 0 0;
+}
+
+@utility eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Fine diagonal line texture used on photo placeholders */
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.18) 0 1px, transparent 1px 11px);
+}
