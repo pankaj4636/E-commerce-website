@@ -4,7 +4,7 @@ import { SectionHeading } from '../components/SectionHeading'
 import { Reveal } from '../components/Reveal'
 import { Photo } from '../components/Photo'
 import { Lightbox } from '../components/Lightbox'
-import { gallery } from '../config/gallery'
+import { gallery, usesStockPhotos } from '../config/gallery'
 
 const aspect = { portrait: 'aspect-[4/5]', square: 'aspect-square', landscape: 'aspect-[3/2]' }
 
@@ -22,7 +22,7 @@ export function Gallery() {
               Looks from <em className="text-rose">the chair</em>
             </>
           }
-          intro="A glimpse of the parlour and the makeovers that leave it. Tap any photo to view it larger."
+          intro="Bridal looks, party makeup, mehendi, hair and nails. Tap any photo to view it larger."
         />
 
         <ul className="mt-14 columns-2 gap-3 sm:gap-5 lg:columns-3">
@@ -36,7 +36,7 @@ export function Gallery() {
                   aria-label={`Open photo: ${item.caption}`}
                 >
                   <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-                    <Photo src={item.src} alt={item.alt} caption={item.caption} width={item.width} height={item.height} tone={i} sizes="(min-width: 1024px) 33vw, 50vw" />
+                    <Photo src={item.src} srcSet={item.srcSet} alt={item.alt} caption={item.caption} width={item.width} height={item.height} tone={i} sizes="(min-width: 1024px) 33vw, 50vw" />
                   </div>
                   <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-plum/60 to-transparent px-4 pt-10 pb-3 text-left text-sm font-medium text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     {item.caption}
@@ -47,6 +47,11 @@ export function Gallery() {
             </li>
           ))}
         </ul>
+        {usesStockPhotos && (
+          <p className="mt-6 text-xs text-muted">
+            Sample images from Unsplash, shown for preview. The parlour’s own work will replace them.
+          </p>
+        )}
       </div>
 
       <Lightbox items={gallery} index={open} onClose={() => setOpen(null)} onNavigate={setOpen} />

@@ -2,6 +2,7 @@ import { ImageIcon } from 'lucide-react'
 
 type PhotoProps = {
   src?: string
+  srcSet?: string
   alt: string
   caption: string
   className?: string
@@ -10,6 +11,8 @@ type PhotoProps = {
   /** Background tone for the placeholder. */
   tone?: number
   priority?: boolean
+  /** Accepted so config objects can be spread in; shown by the lightbox, not here. */
+  credit?: unknown
   sizes?: string
 }
 
@@ -19,11 +22,12 @@ const tones = ['bg-[#d9b8a8]', 'bg-[#c9a99a]', 'bg-[#bfa08f]', 'bg-[#d4bfae]', '
  * Shows a real photograph when `src` is set, otherwise an honest,
  * clearly labelled placeholder in the brand palette.
  */
-export function Photo({ src, alt, caption, className = '', width, height, tone = 0, priority, sizes }: PhotoProps) {
+export function Photo({ src, srcSet, alt, caption, className = '', width, height, tone = 0, priority, sizes }: PhotoProps) {
   if (src) {
     return (
       <img
         src={src}
+        srcSet={srcSet}
         alt={alt}
         width={width}
         height={height}

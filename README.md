@@ -43,9 +43,16 @@ user choose the chat, so the demo still works end-to-end.
 
 ### Photos
 
-Put photos in `public/images/gallery/` (WebP or JPG, ~1600px on the long side)
-and reference them in `src/config/gallery.ts` with their `width` and `height`.
-Until then, labelled placeholder tiles are shown.
+The site currently uses **free stock photos from [Unsplash](https://unsplash.com/license)**
+(in `public/images/stock/`, 1400px + 700px WebP) so the design can be previewed.
+They are not photos of the parlour. While any are in use, the gallery and footer
+say so and the lightbox credits each photographer.
+
+To use the parlour's own photos, put them in `public/images/gallery/` (WebP or
+JPG, ~1400px on the long side) and replace the `stock('…')` entries in
+`src/config/gallery.ts` with `src`, `width` and `height`. If you change the hero
+photo, also update the preload link in `index.html`. Delete `public/images/stock/`
+once nothing uses it.
 
 ## Structure
 

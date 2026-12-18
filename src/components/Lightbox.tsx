@@ -90,14 +90,31 @@ export function Lightbox({ items, index, onClose, onNavigate }: Props) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.2 }}
-                className={`relative max-h-full overflow-hidden ${
+                className={`relative max-h-full ${
                   item.src ? '' : item.shape === 'landscape' ? 'aspect-[3/2] w-full max-w-4xl' : item.shape === 'square' ? 'aspect-square h-full max-h-[70vh]' : 'aspect-[4/5] h-full max-h-[75vh]'
                 }`}
               >
                 {item.src ? (
-                  <img src={item.src} alt={item.alt} width={item.width} height={item.height} className="max-h-[80vh] w-auto object-contain" />
+                  <img
+                    src={item.src}
+                    srcSet={item.srcSet}
+                    sizes="90vw"
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    className="max-h-[78vh] w-auto object-contain"
+                  />
                 ) : (
                   <Photo alt={item.alt} caption={item.caption} tone={index} />
+                )}
+                {item.credit && (
+                  <figcaption className="mt-2 text-center text-[0.7rem] text-ivory/50">
+                    Stock photo by{' '}
+                    <a href={item.credit.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ivory">
+                      {item.credit.author}
+                    </a>{' '}
+                    on Unsplash
+                  </figcaption>
                 )}
               </m.figure>
             </AnimatePresence>

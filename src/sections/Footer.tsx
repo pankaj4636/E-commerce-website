@@ -4,6 +4,7 @@ import { Button } from '../components/Button'
 import { WhatsAppIcon } from '../components/icons'
 import { navLinks } from '../components/Header'
 import { site } from '../config/site'
+import { usesStockPhotos } from '../config/gallery'
 import { useBooking } from '../lib/booking'
 
 export function Footer() {
@@ -72,9 +73,20 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-16 text-xs text-ivory/40">
-          © {year} {site.name}, Lucknow.
-        </p>
+        <div className="mt-16 flex flex-col gap-2 text-xs text-ivory/40 sm:flex-row sm:justify-between">
+          <p>
+            © {year} {site.name}, Lucknow.
+          </p>
+          {usesStockPhotos && (
+            <p>
+              Preview images are free stock photos from{' '}
+              <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ivory/70">
+                Unsplash
+              </a>{' '}
+              and will be replaced with the parlour’s own photos.
+            </p>
+          )}
+        </div>
       </div>
     </footer>
   )
