@@ -19,6 +19,7 @@ export function Testimonials() {
                 In our clients’ <em className="text-rose">words</em>
               </>
             }
+            intro="What customers have said about us on Google."
           />
           <Reveal>
             <a
@@ -45,9 +46,9 @@ export function Testimonials() {
           </Reveal>
         )}
 
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {testimonials.map((t, i) => (
-            <Reveal as="li" key={i} delay={i * 0.08} className="relative flex h-full flex-col rounded-3xl bg-white p-8">
+            <Reveal as="li" key={i} delay={i * 0.08} className="relative flex h-full flex-col rounded-3xl bg-white p-6">
                 {t.isPlaceholder && (
                   <span className="eyebrow absolute top-6 right-6 rounded-full border border-rose/30 px-2.5 py-1 text-[0.6rem] text-rose">
                     Sample
@@ -56,12 +57,15 @@ export function Testimonials() {
                 <span className="font-display text-6xl leading-none text-rose-light" aria-hidden="true">
                   “
                 </span>
-                <blockquote className={`mt-2 flex-1 font-display text-[1.35rem] leading-snug ${t.isPlaceholder ? 'text-plum/55 italic' : 'text-plum'}`}>
+                <blockquote className={`mt-1 flex-1 font-display text-[1.4rem] leading-snug ${t.isPlaceholder ? 'text-plum/55 italic' : 'text-plum'}`}>
                   {t.quote}
                 </blockquote>
-                <p className="mt-8 border-t border-plum/10 pt-5 text-sm">
+                <p className="mt-6 flex items-center gap-3 border-t border-plum/10 pt-4 text-sm">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blush font-bold text-rose" aria-hidden="true">{t.name.charAt(0)}</span>
+                <span className="flex flex-col leading-tight">
                   <span className="font-semibold text-plum">{t.name}</span>
-                  <span className="text-muted"> · {t.context}</span>
+                  <span className="text-xs text-muted">{t.context}</span>
+                </span>
                 </p>
             </Reveal>
           ))}

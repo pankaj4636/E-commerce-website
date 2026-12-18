@@ -3,6 +3,7 @@ import { Logo } from '../components/Logo'
 import { navLinks } from '../components/Header'
 import { site } from '../config/site'
 import { usesStockPhotos } from '../config/gallery'
+import { enquiryMessage, whatsappLink } from '../lib/whatsapp'
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -40,6 +41,14 @@ export function Footer() {
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </li>
+              {site.whatsappDisplay && (
+                <li>
+                  <a href={whatsappLink(enquiryMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ivory/80 hover:text-ivory">
+                    WhatsApp {site.whatsappDisplay} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              )}
               {site.instagram && (
                 <li>
                   <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ivory/80 hover:text-ivory">

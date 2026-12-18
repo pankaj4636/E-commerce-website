@@ -18,10 +18,12 @@ export const site = {
    * WhatsApp number in international format, digits only, no "+" or spaces.
    * Example: '919876543210'
    *
-   * PLACEHOLDER — while this is empty, the booking button still works:
-   * WhatsApp opens with the message ready and lets the customer pick a chat.
+   * If left empty, booking still works: WhatsApp opens with the message
+   * ready and lets the customer pick a chat.
    */
-  whatsappNumber: '',
+  whatsappNumber: '919695515852',
+  /** How the WhatsApp number is shown on the page. */
+  whatsappDisplay: '+91 96955 15852',
 
   /** Phone number for the "Call" button, e.g. '+91 98765 43210'.
    *  PLACEHOLDER — the Call button stays hidden until this is filled. */

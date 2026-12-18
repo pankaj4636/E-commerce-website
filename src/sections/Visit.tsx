@@ -1,4 +1,5 @@
 import { Clock, MapPin, Navigation, Phone } from 'lucide-react'
+import { enquiryMessage, whatsappLink } from '../lib/whatsapp'
 import { SectionHeading } from '../components/SectionHeading'
 import { Reveal } from '../components/Reveal'
 import { Button, LinkButton } from '../components/Button'
@@ -49,6 +50,19 @@ export function Visit() {
                 </span>
               </address>
             </div>
+
+            {site.whatsappDisplay && (
+              <div className="mt-8 flex gap-4">
+                <WhatsAppIcon className="mt-1 h-5 w-5 shrink-0 text-rose" />
+                <p>
+                  <span className="font-semibold text-plum">WhatsApp enquiries</span>
+                  <br />
+                  <a href={whatsappLink(enquiryMessage)} target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-plum/20 underline-offset-4 hover:text-rose">
+                    {site.whatsappDisplay}
+                  </a>
+                </p>
+              </div>
+            )}
 
             <div className="mt-8 flex gap-4">
               <Clock className="mt-1 h-5 w-5 shrink-0 text-rose" aria-hidden="true" />
