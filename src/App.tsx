@@ -6,6 +6,9 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Hero } from './sections/Hero'
 import { About } from './sections/About'
 import { Services } from './sections/Services'
+import { Categories } from './sections/Categories'
+import { HowItWorks } from './sections/HowItWorks'
+import { CtaBand } from './sections/CtaBand'
 import { Bridal } from './sections/Bridal'
 import { Gallery } from './sections/Gallery'
 import { Testimonials } from './sections/Testimonials'
@@ -26,11 +29,14 @@ export default function App() {
         <Header />
         <main id="main">
           <Hero />
-          <About />
+          <Categories />
           <Services />
+          <HowItWorks />
           <Bridal />
+          <About />
           <Gallery />
           <Testimonials />
+          <CtaBand />
           <Visit />
         </main>
         <Footer />

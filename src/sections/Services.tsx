@@ -1,10 +1,13 @@
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, m } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
+import { MessageCircleMore } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 import { Reveal } from '../components/Reveal'
+import { Button } from '../components/Button'
 import { serviceCategories } from '../config/services'
 import { useBooking } from '../lib/booking'
+import { onSelectServiceCategory } from '../lib/categoryEvents'
+import { enquiryMessage, whatsappLink } from '../lib/whatsapp'
 
 export function Services() {
   const [active, setActive] = useState(0)
@@ -12,6 +15,15 @@ export function Services() {
   const baseId = useId()
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const category = serviceCategories[active]
+
+  useEffect(
+    () =>
+      onSelectServiceCategory((id) => {
+        const i = serviceCategories.findIndex((c) => c.id === id)
+        if (i >= 0) setActive(i)
+      }),
+    [],
+  )
 
   // Arrow-key navigation between tabs (WAI-ARIA tabs pattern)
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -28,22 +40,20 @@ export function Services() {
   }
 
   return (
-    <section id="services" aria-labelledby="services-title" className="py-24 sm:py-32">
+    <section id="services" aria-labelledby="services-title" className="pt-6 pb-16 sm:pt-10 sm:pb-24">
       <div className="container-page">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading
-            id="services-title"
-            eyebrow="Services"
-            title={
-              <>
-                Our menu of <em className="text-rose">care</em>
-              </>
-            }
-            intro="Choose a service and send us a request on WhatsApp. Not sure what you need? Message us and we’ll help you decide."
-          />
-        </div>
+        <SectionHeading
+          id="services-title"
+          eyebrow="Services"
+          title={
+            <>
+              Our menu of <em className="text-rose">care</em>
+            </>
+          }
+          intro="Pick a service and send us a request on WhatsApp. Not sure what you need? Message us and we’ll help you choose."
+        />
 
-        <Reveal className="mt-12">
+        <Reveal className="mt-10">
           <div
             role="tablist"
             aria-label="Service categories"
@@ -65,8 +75,8 @@ export function Services() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(i)}
                   onKeyDown={onTabKey}
-                  className={`min-h-11 shrink-0 rounded-full border px-5 text-sm font-medium whitespace-nowrap transition-colors ${
-                    selected ? 'border-plum bg-plum text-ivory' : 'border-plum/15 text-plum/80 hover:border-plum/40 hover:text-plum'
+                  className={`min-h-11 shrink-0 rounded-full px-5 text-sm font-bold whitespace-nowrap transition-colors ${
+                    selected ? 'bg-rose text-white' : 'border border-linen bg-white text-plum/80 hover:border-rose-light hover:text-rose'
                   }`}
                 >
                   {c.title}
@@ -75,59 +85,56 @@ export function Services() {
             })}
           </div>
 
-          <div
-            role="tabpanel"
-            id={`${baseId}-panel`}
-            aria-labelledby={`${baseId}-tab-${category.id}`}
-            className="mt-10"
-          >
+          <div role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${category.id}`} className="mt-8">
             <AnimatePresence mode="wait">
               <m.div
                 key={category.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3 }}
-                className="grid gap-10 lg:grid-cols-[0.8fr_2fr] lg:gap-16"
+                transition={{ duration: 0.25 }}
+                className="grid gap-4 lg:grid-cols-[0.8fr_2fr] lg:gap-6"
               >
-                <div>
-                  <h3 className="font-display text-4xl text-plum">{category.title}</h3>
-                  <p className="mt-3 max-w-xs leading-relaxed text-muted">{category.intro}</p>
+                <div className="flex flex-col rounded-3xl bg-blush p-6 sm:p-8">
+                  <div className="flex items-center gap-4 lg:flex-col lg:items-start">
+                    {category.image && (
+                      <img src={category.image} alt="" width={320} height={320} loading="lazy" className="h-16 w-16 rounded-full object-cover ring-4 ring-white lg:h-24 lg:w-24" />
+                    )}
+                    <h3 className="text-2xl font-extrabold tracking-tight text-plum lg:mt-2">{category.title}</h3>
+                  </div>
+                  <p className="mt-3 leading-relaxed text-muted">{category.intro}</p>
+                  <a
+                    href={whatsappLink(enquiryMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-rose hover:text-rose-dark lg:mt-auto lg:pt-6"
+                  >
+                    <MessageCircleMore className="h-4 w-4" aria-hidden="true" />
+                    Ask us a question
+                  </a>
                 </div>
 
-                <div>
-                <ul className="divide-y divide-plum/10 border-y border-plum/10">
+                <ul className="grid gap-4 sm:grid-cols-2">
                   {category.services.map((s) => (
-                    <li key={s.name} className="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[1fr_auto] sm:items-center">
-                      <div>
-                        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                          <h4 className="text-lg font-semibold text-plum">{s.name}</h4>
-                          <span className={`text-sm ${s.price ? 'font-semibold text-rose' : 'text-muted italic'}`}>
-                            {s.price ?? 'Price on request'}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">{s.description}</p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => booking.open(s.name)}
-                        className="group inline-flex min-h-11 items-center gap-1.5 justify-self-start text-sm font-semibold text-plum sm:justify-self-end"
-                        aria-label={`Book ${s.name}`}
-                      >
-                        <span className="border-b border-plum/30 pb-0.5 transition-colors group-hover:border-rose group-hover:text-rose">
-                          Book
+                    <li key={s.name} className="flex flex-col rounded-3xl border border-linen bg-white p-6 transition-shadow hover:shadow-[0_18px_40px_-26px_rgb(42_22_32/0.35)]">
+                      <h4 className="text-lg font-bold text-plum">{s.name}</h4>
+                      <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{s.description}</p>
+                      <div className="mt-5 flex items-center justify-between gap-3">
+                        <span className={`text-sm ${s.price ? 'text-lg font-extrabold text-plum' : 'font-semibold text-muted'}`}>
+                          {s.price ?? 'Price on request'}
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-rose transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                      </button>
+                        <Button className="min-h-10 px-5 text-xs shadow-none" onClick={() => booking.open(s.name)} aria-label={`Book ${s.name}`}>
+                          Book
+                        </Button>
+                      </div>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-xs leading-relaxed text-muted">
-                  Prices depend on hair length, products and the look you choose. We’ll confirm the price with you on WhatsApp before your visit.
-                </p>
-                </div>
               </m.div>
             </AnimatePresence>
+            <p className="mt-5 text-xs leading-relaxed text-muted lg:text-right">
+              Prices depend on hair length, products and the look you choose. We’ll confirm the price with you on WhatsApp before your visit.
+            </p>
           </div>
         </Reveal>
       </div>

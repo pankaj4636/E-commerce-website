@@ -1,22 +1,21 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ivory: #f8f3ec;
-  --color-sand: #efe5d8;
-  --color-linen: #e6d8c6;
-  --color-plum: #2e1a24;
+  --color-ivory: #fffaf9;
+  --color-sand: #fbf0f1;
+  --color-linen: #f3dfe3;
+  --color-plum: #2a1620;
   --color-plum-soft: #4a2e3b;
-  --color-ink: #2b2026;
-  --color-muted: #6e5d63;
-  --color-rose: #9c5246;
-  --color-rose-light: #d9a497;
-  --color-blush: #f1dcd3;
-  --color-gold: #a8844f;
+  --color-ink: #2a1620;
+  --color-muted: #6b5960;
+  --color-rose: #b83b5e;
+  --color-rose-dark: #962c4a;
+  --color-rose-light: #f2b8c6;
+  --color-blush: #fce6ec;
+  --color-gold: #b08a4f;
 
   --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
   --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --radius-arch: 999px 999px 0 0;
 }
 
 @layer base {
@@ -34,6 +33,14 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+  /* Headings: bold sans, with an italic serif accent word (<em>) */
+  h1 em,
+  h2 em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
   }
   ::selection {
     background: var(--color-blush);

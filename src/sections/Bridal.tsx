@@ -15,8 +15,9 @@ const steps = [
 export function Bridal() {
   const booking = useBooking()
   return (
-    <section aria-labelledby="bridal-title" className="relative overflow-hidden bg-plum py-24 text-ivory sm:py-32">
-      <div className="container-page grid items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
+    <section id="bridal" aria-labelledby="bridal-title" className="py-6 sm:py-10">
+      <div className="container-page">
+      <div className="grid items-center gap-12 overflow-hidden rounded-[2rem] bg-plum px-6 py-14 text-ivory sm:px-12 sm:py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:px-16 lg:py-20">
         <Reveal className="relative mx-auto w-full max-w-md">
           <div className="arch absolute inset-0 -translate-x-4 translate-y-4 border border-rose-light/40 sm:-translate-x-6 sm:translate-y-6" aria-hidden="true" />
           <div className="arch relative aspect-[4/5] overflow-hidden">
@@ -39,7 +40,7 @@ export function Bridal() {
           <ol className="mt-12 space-y-7">
             {steps.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.08} className="flex gap-6">
-                  <span className="w-8 shrink-0 font-display text-3xl leading-none text-rose-light/80 italic">0{i + 1}</span>
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose text-sm font-bold text-white">{i + 1}</span>
                   <div>
                     <h3 className="text-base font-semibold">{s.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-ivory/65">{s.text}</p>
@@ -54,6 +55,7 @@ export function Bridal() {
             </Button>
           </Reveal>
         </div>
+      </div>
       </div>
     </section>
   )

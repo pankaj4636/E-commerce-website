@@ -17,7 +17,7 @@ export function SectionHeading({ eyebrow, title, intro, align = 'left', tone = '
       <p className={`eyebrow ${tone === 'dark' ? 'text-rose' : 'text-rose-light'}`}>{eyebrow}</p>
       <h2
         id={id}
-        className={`mt-4 font-display text-4xl leading-[1.05] font-medium text-balance sm:text-5xl ${tone === 'dark' ? 'text-plum' : 'text-ivory'}`}
+        className={`mt-3 text-3xl leading-[1.1] font-extrabold tracking-tight text-balance sm:text-[2.6rem] ${tone === 'dark' ? 'text-plum' : 'text-ivory'}`}
       >
         {title}
       </h2>

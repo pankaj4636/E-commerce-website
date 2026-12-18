@@ -12,7 +12,7 @@ export function Visit() {
   const a = site.address
 
   return (
-    <section id="visit" aria-labelledby="visit-title" className="bg-sand/60 py-24 sm:py-32">
+    <section id="visit" aria-labelledby="visit-title" className="py-16 sm:py-24">
       <div className="container-page">
         <SectionHeading
           id="visit-title"
@@ -25,8 +25,8 @@ export function Visit() {
           intro="Message us before you come so we can keep a chair ready for you."
         />
 
-        <div className="mt-14 grid gap-px overflow-hidden bg-plum/10 lg:grid-cols-[1.25fr_1fr]">
-          <Reveal className="relative min-h-[22rem] bg-sand lg:min-h-full">
+        <div className="mt-12 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+          <Reveal className="relative min-h-[22rem] overflow-hidden rounded-3xl bg-sand lg:min-h-full">
             <iframe
               title="Map showing Skylark Beauty Parlour in Arjunganj, Lucknow"
               src={site.maps.embedUrl}
@@ -36,7 +36,7 @@ export function Visit() {
             />
           </Reveal>
 
-          <Reveal className="bg-ivory p-8 sm:p-10">
+          <Reveal className="rounded-3xl border border-linen bg-white p-7 sm:p-10">
             <div className="flex gap-4">
               <MapPin className="mt-1 h-5 w-5 shrink-0 text-rose" aria-hidden="true" />
               <address className="not-italic leading-relaxed">

@@ -8,7 +8,7 @@ export function Testimonials() {
   const hasPlaceholders = testimonials.some((t) => t.isPlaceholder)
 
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="py-24 sm:py-32">
+    <section id="reviews" aria-labelledby="reviews-title" className="bg-sand py-16 sm:py-24">
       <div className="container-page">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
@@ -38,7 +38,7 @@ export function Testimonials() {
 
         {hasPlaceholders && (
           <Reveal>
-            <p className="mt-10 inline-flex items-start gap-2.5 bg-blush/70 px-4 py-3 text-sm text-plum">
+            <p className="mt-8 inline-flex items-start gap-2.5 rounded-2xl bg-white px-4 py-3 text-sm text-plum">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-rose" aria-hidden="true" />
               Sample layout: these cards will show real customer reviews once they are supplied.
             </p>
@@ -47,7 +47,7 @@ export function Testimonials() {
 
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {testimonials.map((t, i) => (
-            <Reveal as="li" key={i} delay={i * 0.08} className="relative flex h-full flex-col border border-plum/10 bg-white/50 p-8">
+            <Reveal as="li" key={i} delay={i * 0.08} className="relative flex h-full flex-col rounded-3xl bg-white p-8">
                 {t.isPlaceholder && (
                   <span className="eyebrow absolute top-6 right-6 rounded-full border border-rose/30 px-2.5 py-1 text-[0.6rem] text-rose">
                     Sample

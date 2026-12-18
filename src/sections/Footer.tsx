@@ -1,30 +1,16 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Logo } from '../components/Logo'
-import { Button } from '../components/Button'
-import { WhatsAppIcon } from '../components/icons'
 import { navLinks } from '../components/Header'
 import { site } from '../config/site'
 import { usesStockPhotos } from '../config/gallery'
-import { useBooking } from '../lib/booking'
 
 export function Footer() {
-  const booking = useBooking()
   const year = new Date().getFullYear()
 
   return (
     <footer className="bg-plum text-ivory">
-      <div className="container-page py-20 sm:py-24">
-        <div className="flex flex-col items-start justify-between gap-10 border-b border-ivory/10 pb-16 lg:flex-row lg:items-end">
-          <h2 className="max-w-xl font-display text-5xl leading-[1.02] font-medium sm:text-6xl">
-            Ready when <em className="text-rose-light">you are.</em>
-          </h2>
-          <Button variant="light" className="px-8" onClick={() => booking.open()}>
-            <WhatsAppIcon className="h-4.5 w-4.5" />
-            Book your appointment
-          </Button>
-        </div>
-
-        <div className="grid gap-12 pt-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+      <div className="container-page py-16 sm:py-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <Logo tone="light" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivory/60">

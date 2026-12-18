@@ -12,7 +12,7 @@ export function Gallery() {
   const [open, setOpen] = useState<number | null>(null)
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="bg-sand/60 py-24 sm:py-32">
+    <section id="gallery" aria-labelledby="gallery-title" className="py-16 sm:py-24">
       <div className="container-page">
         <SectionHeading
           id="gallery-title"
@@ -32,7 +32,7 @@ export function Gallery() {
                 <button
                   type="button"
                   onClick={() => setOpen(i)}
-                  className={`group relative block w-full overflow-hidden ${aspect[item.shape]}`}
+                  className={`group relative block w-full overflow-hidden rounded-2xl sm:rounded-3xl ${aspect[item.shape]}`}
                   aria-label={`Open photo: ${item.caption}`}
                 >
                   <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">

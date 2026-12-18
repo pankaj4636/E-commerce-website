@@ -6,8 +6,9 @@ import { Button } from './Button'
 import { useBooking } from '../lib/booking'
 
 export const navLinks = [
-  { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
+  { href: '#bridal', label: 'Bridal' },
+  { href: '#about', label: 'About' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#reviews', label: 'Reviews' },
   { href: '#visit', label: 'Visit' },
@@ -50,7 +51,7 @@ export function Header() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="relative text-sm font-medium text-plum/80 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-rose after:transition-all hover:text-plum hover:after:w-full"
+                  className="relative text-sm font-medium text-plum/80 transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-rose after:transition-all hover:text-rose hover:after:w-full"
                 >
                   {l.label}
                 </a>

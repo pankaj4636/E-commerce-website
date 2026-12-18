@@ -17,12 +17,15 @@ export type ServiceCategory = {
   id: string
   title: string
   intro: string
+  /** Round photo for the "Browse by category" tiles (stock placeholder for now). */
+  image?: string
   services: Service[]
 }
 
 export const serviceCategories: ServiceCategory[] = [
   {
     id: 'hair',
+    image: '/images/stock/cat-hair.webp',
     title: 'Hair',
     intro: 'Cuts, colour and care that suit your face and your routine.',
     services: [
@@ -34,6 +37,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'skin',
+    image: '/images/stock/cat-skin.webp',
     title: 'Skin',
     intro: 'Facials and clean-ups chosen for your skin type.',
     services: [
@@ -44,6 +48,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'makeup',
+    image: '/images/stock/cat-makeup.webp',
     title: 'Bridal & Makeup',
     intro: 'Looks for your wedding, the functions around it, and every celebration.',
     services: [
@@ -55,6 +60,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'hands-feet',
+    image: '/images/stock/cat-hands.webp',
     title: 'Hands & Feet',
     intro: 'Unhurried care for the hands and feet that carry you.',
     services: [
@@ -65,6 +71,7 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'threading-waxing',
+    image: '/images/stock/cat-threading.webp',
     title: 'Threading & Waxing',
     intro: 'The quick essentials, done neatly and gently.',
     services: [
