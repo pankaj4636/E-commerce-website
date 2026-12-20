@@ -3,6 +3,7 @@ import { AnimatePresence, m } from 'motion/react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import type { GalleryItem } from '../config/gallery'
 import { Photo } from './Photo'
+import { publicSrcSet, publicUrl } from '../lib/publicUrl'
 
 type Props = {
   items: GalleryItem[]
@@ -96,8 +97,8 @@ export function Lightbox({ items, index, onClose, onNavigate }: Props) {
               >
                 {item.src ? (
                   <img
-                    src={item.src}
-                    srcSet={item.srcSet}
+                    src={publicUrl(item.src)}
+                    srcSet={publicSrcSet(item.srcSet)}
                     sizes="90vw"
                     alt={item.alt}
                     width={item.width}

@@ -1,4 +1,5 @@
 import { ImageIcon } from 'lucide-react'
+import { publicSrcSet, publicUrl } from '../lib/publicUrl'
 
 type PhotoProps = {
   src?: string
@@ -26,8 +27,8 @@ export function Photo({ src, srcSet, alt, caption, className = '', width, height
   if (src) {
     return (
       <img
-        src={src}
-        srcSet={srcSet}
+        src={publicUrl(src)}
+        srcSet={publicSrcSet(srcSet)}
         alt={alt}
         width={width}
         height={height}

@@ -8,6 +8,7 @@ import { serviceCategories } from '../config/services'
 import { useBooking } from '../lib/booking'
 import { onSelectServiceCategory } from '../lib/categoryEvents'
 import { enquiryMessage, whatsappLink } from '../lib/whatsapp'
+import { publicUrl } from '../lib/publicUrl'
 
 export function Services() {
   const [active, setActive] = useState(0)
@@ -98,7 +99,7 @@ export function Services() {
                 <div className="flex flex-col rounded-3xl bg-blush p-6 sm:p-8">
                   <div className="flex items-center gap-4 lg:flex-col lg:items-start">
                     {category.image && (
-                      <img src={category.image} alt="" width={320} height={320} loading="lazy" className="h-16 w-16 rounded-full object-cover ring-4 ring-white lg:h-24 lg:w-24" />
+                      <img src={publicUrl(category.image)} alt="" width={320} height={320} loading="lazy" className="h-16 w-16 rounded-full object-cover ring-4 ring-white lg:h-24 lg:w-24" />
                     )}
                     <h3 className="text-2xl font-extrabold tracking-tight text-plum lg:mt-2">{category.title}</h3>
                   </div>

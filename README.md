@@ -66,5 +66,16 @@ src/
 
 ## Deploy
 
-`npm run build` produces a static site in `dist/`. Host it on Netlify, Vercel,
-Cloudflare Pages or GitHub Pages; no server is needed.
+### GitHub Pages (set up in this repo)
+
+`.github/workflows/deploy.yml` builds and publishes the site on every push to
+`main`. One-time step: **Settings → Pages → Build and deployment → Source:
+GitHub Actions**. The site is then served at
+`https://pankaj4636.github.io/skylark-website/`.
+
+### Other hosts
+
+`npm run build` produces a static site in `dist/` with no server needed. On
+Vercel, Netlify or Cloudflare Pages, import the repo and use build command
+`npm run build` and output folder `dist` (the site runs from the domain root,
+so no base path is needed).

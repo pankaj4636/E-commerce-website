@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
 import { serviceCategories } from '../config/services'
 import { selectServiceCategory } from '../lib/categoryEvents'
+import { publicUrl } from '../lib/publicUrl'
 
 /** Quick visual entry points into the services menu. */
 export function Categories() {
@@ -28,7 +29,7 @@ export function Categories() {
                 >
                   <span className="block h-20 w-20 overflow-hidden rounded-full ring-4 ring-blush sm:h-24 sm:w-24">
                     {c.image ? (
-                      <img src={c.image} alt="" width={320} height={320} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      <img src={publicUrl(c.image)} alt="" width={320} height={320} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     ) : (
                       <span className="block h-full w-full bg-blush" />
                     )}
