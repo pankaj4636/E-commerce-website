@@ -25,7 +25,7 @@ Everything the owner may want to change lives in `src/config/`:
 
 | File | What to edit |
 | --- | --- |
-| `site.ts` | **WhatsApp number** (`whatsappNumber`, e.g. `919876543210`), phone, Instagram, opening times for weekdays |
+| `site.ts` | **WhatsApp number** (`whatsappNumber`, e.g. ``), phone, Instagram, opening times for weekdays |
 | `services.ts` | Service names, descriptions and **prices** (`price: null` shows "Price on request") |
 | `gallery.ts` | Real photos for the gallery, hero, about and bridal sections |
 | `testimonials.ts` | Real customer reviews (set `isPlaceholder: false` to remove the "Sample" label) |
