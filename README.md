@@ -64,18 +64,17 @@ src/
   lib/         WhatsApp message builder, opening-hours helpers, booking context
 ```
 
-## Deploy
+## Deploy (Vercel)
 
-### GitHub Pages (set up in this repo)
+The site is a static Vite build, and `vercel.json` holds the settings.
 
-`.github/workflows/deploy.yml` builds and publishes the site on every push to
-`main`. One-time step: **Settings → Pages → Build and deployment → Source:
-GitHub Actions**. The site is then served at
-`https://pankaj4636.github.io/skylark-website/`.
+1. Sign in at [vercel.com](https://vercel.com) with GitHub.
+2. **Add New… → Project**, import `pankaj4636/skylark-website`.
+3. Keep the detected settings (Framework: Vite, Build: `npm run build`,
+   Output: `dist`) and click **Deploy**.
 
-### Other hosts
+Every push to `main` redeploys automatically. To use your own domain, add it
+under Project → Settings → Domains, then set the canonical URL in `index.html`.
 
-`npm run build` produces a static site in `dist/` with no server needed. On
-Vercel, Netlify or Cloudflare Pages, import the repo and use build command
-`npm run build` and output folder `dist` (the site runs from the domain root,
-so no base path is needed).
+The site can also run from a sub-folder (e.g. GitHub Pages) by building with
+`npm run build -- --base=/<folder>/`; image paths follow the base automatically.
